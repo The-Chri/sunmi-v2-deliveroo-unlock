@@ -276,3 +276,22 @@ resta bloccata dal controllo del gestore: usa sempre `adb install`.
 **`dm‑verity OFF nel boot.img`** → `chiave ADB nel system` → `adb install`.
 Il passaggio che sblocca davvero tutto è il terzo: finché dm‑verity è attivo, ogni
 modifica al system viene annullata al boot.
+
+---
+
+## Parole chiave / sintomi (per chi cerca)
+
+Se sei arrivato qui cercando uno di questi problemi, la guida sopra è la soluzione:
+
+- Sunmi V2 ex Deliveroo sbloccare / liberare / rimuovere Deliveroo
+- Sunmi V2 `adb unauthorized`, popup "Consenti debug USB?" non compare
+- Sunmi "App non installata" / installazione bloccata / `202 forbidden by server`
+- Sunmi V2 MT6739 dm-verity, modifiche a `/system` che non restano dopo il reboot
+- MediaTek MT6739 BROM mtkclient backup e flash partizioni
+- togliere MDM / profilo gestito da POS Sunmi, mantenere la stampante termica
+
+**English:** unlock / debrand a used Sunmi V2 ex-Deliveroo POS (MediaTek MT6739):
+fix `adb unauthorized` with no RSA prompt, bypass the "install forbidden by server"
+block, disable dm-verity by removing `verify` from `fstab` in `boot.img` (repacked with
+cpio/gzip, not abootimg), inject the ADB public key into `/system`, then `adb install`.
+Keeps the built-in thermal printer working.
